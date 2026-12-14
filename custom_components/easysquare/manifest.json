@@ -1,6 +1,7 @@
 {
   "domain": "easysquare",
   "name": "Easysquare",
+  "version": "0.1.0",
   "categories": [
     "energy.meters_monitoring"
   ],
