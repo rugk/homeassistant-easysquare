@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homeassistant-easysquare"
+version = "0.1.0"
+description = "HomeAssistant integration for retrieving Easysquare consumption data"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["easysquare-client==0.1.0"]
+
+[project.urls]
+Repository = "https://github.com/rugk/homeassistant-easysquare"
+Issues = "https://github.com/rugk/homeassistant-easysquare/issues"
