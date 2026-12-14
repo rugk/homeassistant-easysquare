@@ -6,6 +6,7 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+echo "CD..."
 SCRIPT_DIR="$(cd -- "$(dirname "$0")" >/dev/null 2>&1 && pwd -P)"
 cd "$SCRIPT_DIR/.."
 
