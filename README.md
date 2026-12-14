@@ -1,11 +1,12 @@
 # Home Assistant Easysquare
 
-This custom integration uses [`easysquare-client`](https://github.com/rugk/easysquare-client/) to retrieve consumption data from an Easysquare portal provided by a landlord. During setup, enter the full HTTPS login-page URL and the renter account credentials. The URL defaults to the example portal used by the client library; replace it with the login URL supplied for your property.
+This custom integration uses [`easysquare-client`](https://github.com/rugk/easysquare-client/) to retrieve consumption data from an [Easysquare](https://www.easysquare.com/) portal provided by a landlord. During setup, enter the full HTTPS login-page URL and the renter account credentials. The URL defaults to the example portal used by the client library; replace it with the login URL supplied for your property.
 
 The integration creates two sensors:
 
 - **Room heating consumption** (`heating`)
 - **Hot water consumption** (`hot_water`)
+- respective comparison data (to last year, month, other user)
 
 Each sensor reports the latest published monthly consumption in kWh. The source usually publishes data monthly, so values may not change between updates. The `period` and `portal_date` attributes identify the month and timestamp reported by the portal. These are monthly amounts, not cumulative meter readings; the sensors do not create long-term energy statistics or Energy Dashboard totals.
 
