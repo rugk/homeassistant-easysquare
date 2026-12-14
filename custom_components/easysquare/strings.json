@@ -23,8 +23,32 @@
       "heating": {
         "name": "Room heating consumption"
       },
+      "heating_average_user_deviation": {
+        "name": "Room heating average user deviation"
+      },
+      "heating_building_average_deviation": {
+        "name": "Room heating building average deviation (unverified)"
+      },
+      "heating_month_over_month": {
+        "name": "Room heating month-over-month change"
+      },
+      "heating_year_over_year": {
+        "name": "Room heating year-over-year change"
+      },
       "hot_water": {
         "name": "Hot water consumption"
+      },
+      "hot_water_average_user_deviation": {
+        "name": "Hot water average user deviation"
+      },
+      "hot_water_building_average_deviation": {
+        "name": "Hot water building average deviation (unverified)"
+      },
+      "hot_water_month_over_month": {
+        "name": "Hot water month-over-month change"
+      },
+      "hot_water_year_over_year": {
+        "name": "Hot water year-over-year change"
       }
     }
   }

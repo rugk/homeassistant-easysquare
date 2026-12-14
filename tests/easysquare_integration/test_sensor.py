@@ -37,7 +37,12 @@ async def test_latest_monthly_values_are_exposed(
             "ids": [],
             "date": None,
             "consumption_kwh": 80.0,
-            "comparisons": {},
+            "comparisons": {
+                "average_user_deviation_pct": -10.0,
+                "month_over_month_pct": 5.0,
+                "year_over_year_pct": None,
+                "building_average_deviation_pct": 3.0,
+            },
         },
         {
             "category": "heating",
@@ -45,7 +50,12 @@ async def test_latest_monthly_values_are_exposed(
             "ids": [],
             "date": "2026-01-03T12:00:00Z",
             "consumption_kwh": 95.25,
-            "comparisons": {},
+            "comparisons": {
+                "average_user_deviation_pct": -12.5,
+                "month_over_month_pct": 19.06,
+                "year_over_year_pct": 2.5,
+                "building_average_deviation_pct": 4.0,
+            },
         },
         {
             "category": "hot_water",
@@ -53,7 +63,12 @@ async def test_latest_monthly_values_are_exposed(
             "ids": [],
             "date": "2026-01-03T12:00:00Z",
             "consumption_kwh": 47.8,
-            "comparisons": {},
+            "comparisons": {
+                "average_user_deviation_pct": -20.0,
+                "month_over_month_pct": None,
+                "year_over_year_pct": 7.5,
+                "building_average_deviation_pct": 6.0,
+            },
         },
     ]
 
@@ -90,12 +105,52 @@ async def test_latest_monthly_values_are_exposed(
     assert "state_class" not in heating_state.attributes
     assert heating_state.attributes["period"] == "2025-12"
     assert heating_state.attributes["portal_date"] == "2026-01-03T12:00:00Z"
+    assert heating_state.attributes["average_user_deviation_percent"] == -12.5
+    assert heating_state.attributes["month_over_month_percent"] == 19.06
+    assert heating_state.attributes["year_over_year_percent"] == 2.5
+    assert heating_state.attributes["building_average_deviation_percent"] == 4.0
+    assert (
+        heating_state.attributes["building_average_deviation_data_quality"]
+        == "unverified; not shown in the observed portal UI"
+    )
 
     hot_water_state = hass.states.get(hot_water_entity)
     assert hot_water_state is not None
     assert hot_water_state.state == "47.8"
     assert hot_water_state.attributes["period"] == "2025-12"
     assert hot_water_state.attributes["portal_date"] == "2026-01-03T12:00:00Z"
+    assert hot_water_state.attributes["average_user_deviation_percent"] == -20.0
+    assert hot_water_state.attributes["month_over_month_percent"] is None
+    assert hot_water_state.attributes["year_over_year_percent"] == 7.5
+    assert hot_water_state.attributes["building_average_deviation_percent"] == 6.0
+
+    comparison_values = {
+        ("heating", "average_user_deviation_pct"): -12.5,
+        ("heating", "month_over_month_pct"): 19.06,
+        ("heating", "year_over_year_pct"): 2.5,
+        ("heating", "building_average_deviation_pct"): 4.0,
+        ("hot_water", "average_user_deviation_pct"): -20.0,
+        ("hot_water", "month_over_month_pct"): None,
+        ("hot_water", "year_over_year_pct"): 7.5,
+        ("hot_water", "building_average_deviation_pct"): 6.0,
+    }
+    for (category, metric), expected_value in comparison_values.items():
+        unique_id = f"{entry.entry_id}_{category}_{metric}"
+        comparison_entity = entity_registry.async_get_entity_id(
+            "sensor", DOMAIN, unique_id
+        )
+        assert comparison_entity is not None
+        comparison_state = hass.states.get(comparison_entity)
+        assert comparison_state is not None
+        if expected_value is None:
+            assert comparison_state.state == "unavailable"
+        else:
+            assert float(comparison_state.state) == expected_value
+            assert comparison_state.attributes["unit_of_measurement"] == "%"
+        if metric == "building_average_deviation_pct":
+            assert comparison_state.attributes["data_quality"] == (
+                "unverified; not shown in the observed portal UI"
+            )
 
     entry.runtime_data.async_set_updated_data(
         [entries[0], entries[1], {**entries[2], "consumption_kwh": None}]
