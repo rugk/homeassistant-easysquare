@@ -15,6 +15,8 @@ The client library currently supplies the portal application and SAP client defa
 
 Install **Easysquare** from HACS. If it is not yet available in the default HACS store, add `https://github.com/rugk/homeassistant-easysquare` as a custom repository with the **Integration** category. Install the integration, restart Home Assistant, then add Easysquare from **Settings → Devices & services**.
 
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=easysquare)
+
 ## Development
 
 Install the project and its test dependencies, then run the test suite:
