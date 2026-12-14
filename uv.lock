@@ -1321,6 +1321,7 @@ dependencies = [
 
 [package.optional-dependencies]
 test = [
+    { name = "pytest" },
     { name = "pytest-homeassistant-custom-component" },
 ]
 
@@ -1334,6 +1335,7 @@ dev = [
 requires-dist = [
     { name = "easysquare-client", specifier = "==0.2.0" },
     { name = "homeassistant" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=9.0.3" },
     { name = "pytest-homeassistant-custom-component", marker = "extra == 'test'" },
 ]
 provides-extras = ["test"]
