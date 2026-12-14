@@ -7,7 +7,7 @@
 	"features": {
 		"ghcr.io/devcontainers-extra/features/flake8:2": {
 			"version": "latest",
-			"plugins": "flake8-black flake8-isort flake8-print flake8-bandit flake8-pylint flake8-builtins flake8-spellcheck flake8-pytest-style flake8-django flake8-fastapi"
+			"plugins": "flake8-black flake8-isort flake8-print flake8-bandit flake8-pylint flake8-builtins flake8-spellcheck flake8-pytest-style flake8-fastapi"
 		},
 		"ghcr.io/itsalljustdata/devcontainers-custom-features/python-virtualenv:1": {}
 	},
