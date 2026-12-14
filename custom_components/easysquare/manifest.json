@@ -18,5 +18,6 @@
     "easysquare-client==0.1.0"
   ],
   "ssdp": [],
-  "zeroconf": []
+  "zeroconf": [],
+  "connectivity": ["cloud"]
 }
