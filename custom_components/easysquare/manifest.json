@@ -1,0 +1,22 @@
+{
+  "domain": "easysquare",
+  "name": "Easysquare",
+  "categories": [
+    "energy.meters_monitoring"
+  ],
+  "codeowners": [
+    "@rugk"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://www.home-assistant.io/integrations/easysquare",
+  "homekit": {},
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "quality_scale": "bronze",
+  "requirements": [
+    "easysquare-client==0.1.0"
+  ],
+  "ssdp": [],
+  "zeroconf": []
+}
