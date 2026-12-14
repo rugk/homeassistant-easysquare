@@ -16,7 +16,10 @@ ln -sfn ../../custom_components/easysquare "$CONFIG_DIR/custom_components/easysq
 
 if [ ! -f "$CONFIG_DIR/configuration.yaml" ]; then
   cat >"$CONFIG_DIR/configuration.yaml" <<'YAML'
-default_config:
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - ::1
 
 logger:
   default: info

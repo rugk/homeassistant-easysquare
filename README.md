@@ -21,4 +21,4 @@ The devcontainer installs Home Assistant and the development dependencies with `
 script/develop.sh
 ```
 
-The script links `custom_components/easysquare/` into the ignored `config/custom_components/` directory and starts Home Assistant on port 8123.
+The script links `custom_components/easysquare/` into the ignored `config/custom_components/` directory and starts Home Assistant on port 8123. Its minimal config omits `default_config`. Home Assistant 2026.8 and later manage HTTP server settings in the UI; on an existing config, set **Trust X-Forwarded-For** and add `::1` under **Trusted proxies** in **Settings → System → Network** for forwarded development ports.
