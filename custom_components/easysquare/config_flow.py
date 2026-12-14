@@ -2,7 +2,7 @@
 
 import logging
 from typing import Any, Self
-from urllib.parse import urlsplit
+from urllib.parse import SplitResult, urlsplit
 
 import probatio
 
@@ -20,6 +20,21 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _login_url_is_invalid(parsed_url: SplitResult) -> bool:
+    """Return whether a parsed login URL is outside the supported format."""
+    if parsed_url.scheme != "https":
+        return True
+    if not parsed_url.netloc:
+        return True
+    if parsed_url.username is not None:
+        return True
+    if parsed_url.password is not None:
+        return True
+    if parsed_url.query:
+        return True
+    return bool(parsed_url.fragment)
 
 
 STEP_USER_DATA_SCHEMA = probatio.Schema(
@@ -50,14 +65,7 @@ async def validate_input(
     except ValueError as err:
         raise CannotConnect("The login URL is invalid") from err
 
-    if (
-        parsed_url.scheme != "https"
-        or not parsed_url.netloc
-        or parsed_url.username is not None
-        or parsed_url.password is not None
-        or parsed_url.query
-        or parsed_url.fragment
-    ):
+    if _login_url_is_invalid(parsed_url):
         raise CannotConnect(
             "The login URL must not contain credentials or query data"
         )
