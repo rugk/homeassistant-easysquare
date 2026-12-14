@@ -1,6 +1,9 @@
 {
   "name": "Home Assistant Easysquare",
   "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "features": {
+    "ghcr.io/marcozac/devcontainer-features/shellcheck:1": {}
+  },
   "postCreateCommand": "script/devcontainer-setup.sh",
   "forwardPorts": [8123],
   "portsAttributes": {
