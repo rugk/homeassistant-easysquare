@@ -12,3 +12,13 @@ pytest -q
 ```
 
 The integration is still a scaffold; some config-flow and platform code is placeholder behavior and is not ready for production use.
+
+## Home Assistant development environment
+
+The devcontainer installs Home Assistant and the development dependencies with `uv`. Run the local instance with:
+
+```sh
+script/develop.sh
+```
+
+The script links `custom_components/easysquare/` into the ignored `config/custom_components/` directory and starts Home Assistant on port 8123.

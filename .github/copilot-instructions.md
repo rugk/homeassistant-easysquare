@@ -31,6 +31,8 @@ pytest -q tests/easysquare/test_config_flow.py::test_form
 
 GitHub Actions runs pytest and Flake8 in `.github/workflows/python-app.yml`; Pylint is configured separately in `.github/workflows/pylint.yml`. Keep those checks and the VS Code test-discovery settings aligned with the project's pytest setup.
 
+The devcontainer provisions Home Assistant and development tools with `uv`. Use `script/develop.sh` to run a local Home Assistant instance with the integration linked from `custom_components/easysquare/`.
+
 ## Integration conventions
 
 - Use `DOMAIN` from `const.py` and Home Assistant's `CONF_HOST`, `CONF_USERNAME`, and `CONF_PASSWORD` constants for config-entry keys.

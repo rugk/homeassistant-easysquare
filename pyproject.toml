@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "homeassistant-easysquare"
 version = "0.1.0"
 description = "HomeAssistant integration for retrieving Easysquare consumption data"
-requires-python = ">=3.14.2"
+requires-python = ">=3.14.2,<4.0"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -24,6 +24,15 @@ Issues = "https://github.com/rugk/homeassistant-easysquare/issues"
 
 [tool.setuptools.packages.find]
 exclude = ["custom_components*", "tests*"]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "pylint",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
