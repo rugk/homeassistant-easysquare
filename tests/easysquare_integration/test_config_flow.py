@@ -4,6 +4,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
+import probatio
 from easysquare.client import (
     AuthenticationError,
     EasysquareConfig,
@@ -13,7 +14,9 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import config_validation as cv
 
+from custom_components.easysquare.config_flow import STEP_USER_DATA_SCHEMA
 from custom_components.easysquare.const import DOMAIN
 
 pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
@@ -23,6 +26,14 @@ _USER_INPUT = {
     CONF_USERNAME: "tenant",
     CONF_PASSWORD: "test-password",
 }
+
+
+def test_form_schema_is_serializable() -> None:
+    """Test Home Assistant can serialize the config form schema."""
+    assert probatio.to_field_list(
+        STEP_USER_DATA_SCHEMA,
+        custom_serializer=cv.custom_serializer,
+    )
 
 
 async def test_form(
@@ -111,3 +122,24 @@ async def test_form_cannot_connect(hass: HomeAssistant) -> None:
 
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "cannot_connect"}
+
+
+async def test_malformed_login_url_is_rejected(
+    hass: HomeAssistant,
+) -> None:
+    """Reject malformed URLs before constructing the client."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+
+    with patch(
+        "custom_components.easysquare.config_flow.EasysquareClient"
+    ) as client_class:
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            {**_USER_INPUT, CONF_HOST: "https://[invalid"},
+        )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "cannot_connect"}
+    client_class.assert_not_called()

@@ -28,7 +28,7 @@ STEP_USER_DATA_SCHEMA = probatio.Schema(
             CONF_HOST,
             default=EasysquareConfig().login_url,
         ): probatio.All(
-            probatio.Url(),
+            str,
             probatio.Match(r"^https://"),
         ),
         probatio.Required(CONF_USERNAME): str,
@@ -45,10 +45,16 @@ async def validate_input(
     The data contains the fields supplied in STEP_USER_DATA_SCHEMA.
     """
     login_url = data[CONF_HOST]
-    parsed_url = urlsplit(login_url)
+    try:
+        parsed_url = urlsplit(login_url)
+    except ValueError as err:
+        raise CannotConnect("The login URL is invalid") from err
+
     if (
-        parsed_url.username
-        or parsed_url.password
+        parsed_url.scheme != "https"
+        or not parsed_url.netloc
+        or parsed_url.username is not None
+        or parsed_url.password is not None
         or parsed_url.query
         or parsed_url.fragment
     ):
