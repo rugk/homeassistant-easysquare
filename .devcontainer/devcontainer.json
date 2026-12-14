@@ -4,6 +4,7 @@
 	"name": "Python 3",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"image": "mcr.microsoft.com/devcontainers/python:2-3.14-trixie",
+	"postCreateCommand": "python -m pip install '.[test]'",
 	"features": {
 		"ghcr.io/devcontainers-extra/features/flake8:2": {
 			"version": "latest",
@@ -22,9 +23,8 @@
 				"redhat.vscode-yaml"
 			],
 			"settings": {
-				"python.testing.unittestEnabled": true,
-				"python.testing.unittestArgs": [
-					"-s",
+				"python.testing.pytestEnabled": true,
+				"python.testing.pytestArgs": [
 					"tests"
 				]
 			}

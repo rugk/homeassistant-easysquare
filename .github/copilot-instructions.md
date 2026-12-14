@@ -2,31 +2,40 @@
 
 ## Project shape
 
-This repository is a Home Assistant custom integration for Easysquare. The integration lives in `custom_components/easysquare/`; `manifest.json` declares the `easysquare-client` dependency, config-flow support, cloud-polling behavior, and the intended light platform.
+This repository is a Home Assistant custom integration for Easysquare. Integration code is in `custom_components/easysquare/`; `manifest.json` declares the `easysquare-client` runtime dependency, config-flow support, cloud polling, and the light platform.
 
-The config-entry lifecycle starts in `config_flow.py`: the user flow collects connection details, `validate_input` checks them, and a successful flow stores its data in a Home Assistant config entry. `__init__.py` is responsible for setting up and unloading that entry and forwarding it to supported platforms. Keep client connection and authentication validation in the flow, and make the entry setup provide the shared client/runtime data to platforms rather than creating separate connections in each platform.
+This is an early scaffold, not a finished integration. `PlaceholderHub`, the sample config-entry title, and the `MyApi` type in `__init__.py` are placeholders; the light platform is currently declared but not implemented. Do not treat scaffold behavior or TODO comments as intended product behavior. Before integrating with Easysquare, inspect the installed `easysquare-client` API and use its actual interfaces rather than inventing methods or duplicating client functionality.
 
-This is an early scaffold: `PlaceholderHub`, the sample entry title, and the `MyApi`/platform setup TODOs are placeholders, not intended integration behavior. Use the actual `easysquare-client` API when replacing them, and keep client exceptions mapped to the config-flow errors (`CannotConnect` and `InvalidAuth`).
+The config flow in `config_flow.py` collects credentials and validates them before creating an entry. Preserve Home Assistant's async config-entry lifecycle and map connection and authentication failures to `CannotConnect` and `InvalidAuth`. `__init__.py` owns entry setup, platform forwarding, and unloading; keep the platforms it forwards consistent with implemented platform modules. Share entry-scoped client/runtime state with platforms instead of opening independent client connections in each platform.
 
 ## Tests and tooling
 
-Tests use pytest and Home Assistant's custom-component test fixtures. With the project test dependencies available in the environment, run the config-flow suite with:
+Use pytest and Home Assistant's custom-component fixtures. Install the project and its test dependencies with a regular (non-editable) installation; Home Assistant discovers integration code from `custom_components/`:
 
 ```sh
+python -m pip install ".[test]"
+```
+
+Run the complete suite or the focused config-flow suite with:
+
+```sh
+pytest -q
 pytest -q tests/easysquare/test_config_flow.py
 ```
 
-Run one test by selecting its node ID, for example:
+Select one config-flow test by node ID, for example:
 
 ```sh
 pytest -q tests/easysquare/test_config_flow.py::test_form
 ```
 
-There is no repository-defined build or lint command, dependency lockfile, or test configuration at present. The test commands therefore assume a compatible Home Assistant custom-component pytest environment is already installed.
+GitHub Actions runs pytest and Flake8 in `.github/workflows/python-app.yml`; Pylint is configured separately in `.github/workflows/pylint.yml`. Keep those checks and the VS Code test-discovery settings aligned with the project's pytest setup.
 
-## Conventions in this integration
+## Integration conventions
 
-- Use Home Assistant's async config-entry lifecycle and `DOMAIN` from `const.py`; keep config-entry data keys consistent with the Home Assistant constants already used for host, username, and password.
-- Localize config-flow fields and errors in `strings.json` and keep the English translation in `translations/en.json` consistent with it.
-- Test config flows through Home Assistant's flow manager. Patch the client/authentication boundary (currently `PlaceholderHub.authenticate`) so tests cover success and the `cannot_connect`/`invalid_auth` recovery paths without making network calls.
-- Keep supported platforms and their forwarding/unloading behavior aligned in `__init__.py`; the current light platform entry is scaffold configuration and should reflect the platforms actually implemented.
+- Use `DOMAIN` from `const.py` and Home Assistant's `CONF_HOST`, `CONF_USERNAME`, and `CONF_PASSWORD` constants for config-entry keys.
+- Keep `strings.json` and `translations/en.json` aligned when changing config-flow fields or errors.
+- Test custom integration code through `custom_components.easysquare`, and request `enable_custom_integrations` for tests that load the integration through Home Assistant's flow manager. Do not import this custom integration from `homeassistant.components`.
+- Mock the external client/authentication boundary so tests do not make network calls; cover success and recovery from `cannot_connect` and `invalid_auth`.
+- Keep platform declarations, setup, and unloading consistent with modules that actually exist. Do not add a platform solely because it appears in the current scaffold.
+- Add focused tests for new behavior and run the narrowest relevant pytest selection, then broader checks when needed.

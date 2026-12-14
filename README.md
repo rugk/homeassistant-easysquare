@@ -4,10 +4,10 @@ This repository contains an early-stage Home Assistant custom integration for [E
 
 ## Development
 
-Install the package and its test dependencies, then run the test suite:
+Install the project and its test dependencies, then run the test suite:
 
 ```sh
-python -m pip install -e ".[test]"
+python -m pip install ".[test]"
 pytest -q
 ```
 
