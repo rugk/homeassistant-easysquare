@@ -26,7 +26,7 @@ STEP_USER_DATA_SCHEMA = probatio.Schema(
     {
         probatio.Required(
             CONF_HOST,
-            default=EasysquareConfig().base_url,
+            default=EasysquareConfig().login_url,
         ): probatio.All(
             probatio.Url(),
             probatio.Match(r"^https://"),
@@ -44,8 +44,8 @@ async def validate_input(
 
     The data contains the fields supplied in STEP_USER_DATA_SCHEMA.
     """
-    base_url = data[CONF_HOST].rstrip("/")
-    parsed_url = urlsplit(base_url)
+    login_url = data[CONF_HOST]
+    parsed_url = urlsplit(login_url)
     if (
         parsed_url.username
         or parsed_url.password
@@ -53,11 +53,11 @@ async def validate_input(
         or parsed_url.fragment
     ):
         raise CannotConnect(
-            "The portal URL must not contain credentials or query data"
+            "The login URL must not contain credentials or query data"
         )
 
     client = EasysquareClient(
-        EasysquareConfig(base_url=base_url),
+        EasysquareConfig(login_url=login_url),
         session=async_get_clientsession(hass),
     )
     try:
@@ -76,7 +76,7 @@ async def validate_input(
 
     return {
         "title": f"Easysquare ({parsed_url.netloc})",
-        CONF_HOST: base_url,
+        CONF_HOST: login_url,
     }
 
 

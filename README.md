@@ -1,6 +1,6 @@
 # Home Assistant Easysquare
 
-This custom integration uses [`easysquare-client`](https://github.com/rugk/easysquare-client/) to retrieve consumption data from an Easysquare portal provided by a landlord. During setup, enter the HTTPS portal base URL and the renter account credentials. The URL defaults to the example portal used by the client library; replace it with the URL supplied for your property.
+This custom integration uses [`easysquare-client`](https://github.com/rugk/easysquare-client/) to retrieve consumption data from an Easysquare portal provided by a landlord. During setup, enter the full HTTPS login-page URL and the renter account credentials. The URL defaults to the example portal used by the client library; replace it with the login URL supplied for your property.
 
 The integration creates two sensors:
 

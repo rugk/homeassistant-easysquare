@@ -3,11 +3,11 @@
     "step": {
       "user": {
         "data": {
-          "host": "Portal base URL (HTTPS)",
+          "host": "Login page URL (HTTPS)",
           "username": "[%key:common::config_flow::data::username%]",
           "password": "[%key:common::config_flow::data::password%]"
         },
-        "description": "Enter the HTTPS base URL provided for your property."
+        "description": "Enter the full login page URL, for example https://portal1s.easysquare.com/meinelwb/index.html."
       }
     },
     "error": {

@@ -951,14 +951,14 @@ wheels = [
 
 [[package]]
 name = "easysquare-client"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/92/03/5427f1ff549b004b02d34972378ebc61bc1af8dec769bd485de61d3da63d/easysquare_client-0.1.0.tar.gz", hash = "sha256:944f8751f1ee58be249ed83b41afe981d005013a6f09baa5b6d5a98a88111456", size = 13590, upload-time = "2026-12-09T01:35:15.05Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a6/3a/b9bcd1a122ab491e98ca0619199ba7d2a2559203d17250ece000e62ed24b/easysquare_client-0.2.0.tar.gz", hash = "sha256:34bd733b386aa448f53c2382231d2b54a36f0ef233a5b0ad2c20a723fcfeae0c", size = 13926, upload-time = "2026-12-14T18:31:30.013Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/34/410e08fc6dc37baa87ee96d2375e0131f0bbb68c744221659338e6791afd/easysquare_client-0.1.0-py3-none-any.whl", hash = "sha256:5a5566764a4cb44c1bcdf70766be5d6af63dca7643cd8f4885b7de05791dab64", size = 10345, upload-time = "2026-12-09T01:35:14.12Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/58/e6dce71e4c2e6c9bb4753696e06fc036c6f47219cc1de3ebc79c35ab81a3/easysquare_client-0.2.0-py3-none-any.whl", hash = "sha256:086e7eed3c44a69b11bec616ba11bbec09be1bf83234b29fed25c3b1f58d9dda", size = 10634, upload-time = "2026-12-14T18:31:29.086Z" },
 ]
 
 [[package]]
@@ -1332,7 +1332,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "easysquare-client", specifier = "==0.1.0" },
+    { name = "easysquare-client", specifier = "==0.2.0" },
     { name = "homeassistant" },
     { name = "pytest-homeassistant-custom-component", marker = "extra == 'test'" },
 ]

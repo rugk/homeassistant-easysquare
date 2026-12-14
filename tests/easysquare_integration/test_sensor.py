@@ -4,6 +4,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
+from easysquare.client import EasysquareConfig
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
@@ -21,9 +22,9 @@ async def test_latest_monthly_values_are_exposed(
     entry = MockConfigEntry(
         domain=DOMAIN,
         title="Easysquare (portal.example.test)",
-        unique_id="https://portal.example.test::tenant",
+        unique_id="https://portal.example.test/meinelwb/index.html::tenant",
         data={
-            CONF_HOST: "https://portal.example.test",
+            CONF_HOST: "https://portal.example.test/meinelwb/index.html",
             CONF_USERNAME: "tenant",
             CONF_PASSWORD: "test-password",
         },
@@ -66,6 +67,10 @@ async def test_latest_monthly_values_are_exposed(
 
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
+
+    assert client_class.call_args.args[0] == EasysquareConfig(
+        login_url="https://portal.example.test/meinelwb/index.html"
+    )
 
     entity_registry = er.async_get(hass)
     heating_entity = entity_registry.async_get_entity_id(

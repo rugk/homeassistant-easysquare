@@ -25,7 +25,7 @@ async def async_setup_entry(
 ) -> bool:
     """Set up Easysquare from a config entry."""
     client = EasysquareClient(
-        EasysquareConfig(base_url=entry.data[CONF_HOST]),
+        EasysquareConfig(login_url=entry.data[CONF_HOST]),
         session=async_get_clientsession(hass),
     )
     coordinator = EasysquareDataUpdateCoordinator(

@@ -4,7 +4,11 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from easysquare.client import AuthenticationError, EasysquareError
+from easysquare.client import (
+    AuthenticationError,
+    EasysquareConfig,
+    EasysquareError,
+)
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
@@ -15,7 +19,7 @@ from custom_components.easysquare.const import DOMAIN
 pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
 
 _USER_INPUT = {
-    CONF_HOST: "https://portal.example.test",
+    CONF_HOST: "https://portal.example.test/meinelwb/index.html",
     CONF_USERNAME: "tenant",
     CONF_PASSWORD: "test-password",
 }
@@ -33,7 +37,7 @@ async def test_form(
     assert result["errors"] == {}
     assert result["data_schema"](
         {CONF_USERNAME: "", CONF_PASSWORD: ""}
-    )[CONF_HOST] == "https://portal1s.easysquare.com"
+    )[CONF_HOST] == "https://portal1s.easysquare.com/meinelwb/index.html"
 
     with patch(
         "custom_components.easysquare.config_flow.EasysquareClient"
@@ -51,6 +55,9 @@ async def test_form(
     assert result["data"] == _USER_INPUT
     client.login.assert_awaited_once_with("tenant", "test-password")
     client.close.assert_awaited_once()
+    assert client_class.call_args.args[0] == EasysquareConfig(
+        login_url=_USER_INPUT[CONF_HOST]
+    )
     assert len(mock_setup_entry.mock_calls) == 1
 
 

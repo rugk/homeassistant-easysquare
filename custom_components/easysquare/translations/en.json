@@ -10,11 +10,11 @@
         "step": {
             "user": {
                 "data": {
-                    "host": "Portal base URL (HTTPS)",
+                    "host": "Login page URL (HTTPS)",
                     "password": "Password",
                     "username": "Username"
                 },
-                "description": "Enter the HTTPS base URL provided for your property."
+                "description": "Enter the full login page URL, for example https://portal1s.easysquare.com/xxxxx/index.html."
             }
         }
     },
