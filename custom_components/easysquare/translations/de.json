@@ -1,0 +1,55 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Gerät ist bereits konfiguriert"
+        },
+        "error": {
+            "cannot_connect": "Verbindung zum Portal fehlgeschlagen",
+            "invalid_auth": "Ungültige Anmeldedaten"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "host": "URL der Anmeldeseite (HTTPS)",
+                    "password": "Passwort",
+                    "username": "Benutzername"
+                },
+                "description": "Gib die vollständige URL der Anmeldeseite ein, zum Beispiel https://portal1s.easysquare.com/xxxxx/index.html."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "heating": {
+                "name": "Heizungsverbrauch der Wohnung"
+            },
+            "heating_average_user_deviation": {
+                "name": "Abweichung vom durchschnittlichen Heizungsverbrauch der Wohnung"
+            },
+            "heating_building_average_deviation": {
+                "name": "Abweichung vom durchschnittlichen Heizungsverbrauch des Gebäudes (ungeprüft)"
+            },
+            "heating_month_over_month": {
+                "name": "Monatliche Veränderung des Heizungsverbrauchs"
+            },
+            "heating_year_over_year": {
+                "name": "Jährliche Veränderung des Heizungsverbrauchs"
+            },
+            "hot_water": {
+                "name": "Warmwasserverbrauch"
+            },
+            "hot_water_average_user_deviation": {
+                "name": "Abweichung vom durchschnittlichen Warmwasserverbrauch"
+            },
+            "hot_water_building_average_deviation": {
+                "name": "Abweichung vom durchschnittlichen Warmwasserverbrauch des Gebäudes (ungeprüft)"
+            },
+            "hot_water_month_over_month": {
+                "name": "Monatliche Veränderung des Warmwasserverbrauchs"
+            },
+            "hot_water_year_over_year": {
+                "name": "Jährliche Veränderung des Warmwasserverbrauchs"
+            }
+        }
+    }
+}
