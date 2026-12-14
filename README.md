@@ -11,6 +11,10 @@ Each sensor reports the latest published monthly consumption in kWh. The source 
 
 The client library currently supplies the portal application and SAP client defaults observed from one example portal. If a landlord's portal needs different protocol identifiers, the client library will need an explicit configuration option before this integration can support it.
 
+## Installation
+
+Install **Easysquare** from HACS. If it is not yet available in the default HACS store, add `https://github.com/rugk/homeassistant-easysquare` as a custom repository with the **Integration** category. Install the integration, restart Home Assistant, then add Easysquare from **Settings → Devices & services**.
+
 ## Development
 
 Install the project and its test dependencies, then run the test suite:
