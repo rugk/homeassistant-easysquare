@@ -3,7 +3,6 @@
 from unittest.mock import AsyncMock, patch
 
 import pytest
-
 import probatio
 from easysquare.client import (
     AuthenticationError,

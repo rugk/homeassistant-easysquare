@@ -10,7 +10,7 @@ The config flow in `config_flow.py` collects the portal URL and renter credentia
 
 ## Tests and tooling
 
-Use pytest and Home Assistant's custom-component fixtures. Install the project and its test dependencies with a regular (non-editable) installation; Home Assistant discovers integration code from `custom_components/`:
+Use pytest and the `pytest-homeassistant` fixtures. Keep its exact version aligned with the Home Assistant version used by the test environment. Install the project and its test dependencies with a regular (non-editable) installation; Home Assistant discovers integration code from `custom_components/`:
 
 ```sh
 python -m pip install ".[test]"

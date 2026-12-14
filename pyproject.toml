@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=9.0.3", "pytest-homeassistant-custom-component"]
+test = ["pytest>=9.0.3", "pytest-homeassistant==2026.12.2"]
 
 [project.urls]
 Repository = "https://github.com/rugk/homeassistant-easysquare"
@@ -36,5 +36,7 @@ dev = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
 pythonpath = ["."]
 testpaths = ["tests"]
