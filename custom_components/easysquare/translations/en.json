@@ -14,7 +14,7 @@
                     "password": "Password",
                     "username": "Username"
                 },
-                "description": "Enter the full login page URL, for example https://portal1s.easysquare.com/xxxxx/index.html."
+                "description": "Enter the full login page URL, for example {example}."
             }
         }
     },

@@ -20,6 +20,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
+LOGIN_URL_EXAMPLE = "https://portal1s.easysquare.com/xxxxx/index.html"
 
 
 def _login_url_is_invalid(parsed_url: SplitResult) -> bool:
@@ -124,7 +125,10 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 )
 
         return self.async_show_form(
-            step_id="user", data_schema=STEP_USER_DATA_SCHEMA, errors=errors
+            step_id="user",
+            data_schema=STEP_USER_DATA_SCHEMA,
+            errors=errors,
+            description_placeholders={"example": LOGIN_URL_EXAMPLE},
         )
 
     def is_matching(self, _other_flow: Self) -> bool:
