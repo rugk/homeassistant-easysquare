@@ -2,12 +2,6 @@
   "name": "Home Assistant Easysquare",
   "image": "mcr.microsoft.com/devcontainers/base:debian",
   "postCreateCommand": "script/devcontainer-setup.sh",
-  "features": {
-    "ghcr.io/devcontainers-extra/features/flake8:2": {
-      "version": "latest",
-      "plugins": "flake8-black flake8-isort flake8-print flake8-bandit flake8-pylint flake8-builtins flake8-spellcheck flake8-pytest-style flake8-fastapi"
-    }
-  },
   "forwardPorts": [8123],
   "portsAttributes": {
     "8123": {
