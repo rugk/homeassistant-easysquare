@@ -1,31 +1,53 @@
 """The Easysquare integration."""
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import Platform
+from homeassistant.const import (
+    CONF_HOST,
+    CONF_PASSWORD,
+    CONF_USERNAME,
+    Platform,
+)
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-# TODO List the platforms that you want to support.
-# For your initial PR, limit it to 1 platform.
-_PLATFORMS: list[Platform] = [Platform.LIGHT]
+from easysquare.client import EasysquareClient, EasysquareConfig
 
-# TODO Create ConfigEntry type alias with API object
-# TODO Rename type alias and update all entry annotations
-type New_NameConfigEntry = ConfigEntry[MyApi]  # noqa: F821
+from .coordinator import EasysquareDataUpdateCoordinator
+
+_PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 
-# TODO Update entry annotation
-async def async_setup_entry(hass: HomeAssistant, entry: New_NameConfigEntry) -> None:
+type EasysquareConfigEntry = ConfigEntry[EasysquareDataUpdateCoordinator]
+
+
+async def async_setup_entry(
+    hass: HomeAssistant, entry: EasysquareConfigEntry
+) -> bool:
     """Set up Easysquare from a config entry."""
-
-    # TODO 1. Create API instance
-    # TODO 2. Validate the API connection (and authentication)
-    # TODO 3. Store an API object for your platforms to access
-    # entry.runtime_data = MyAPI(...)
-
+    client = EasysquareClient(
+        EasysquareConfig(base_url=entry.data[CONF_HOST]),
+        session=async_get_clientsession(hass),
+    )
+    coordinator = EasysquareDataUpdateCoordinator(
+        hass,
+        entry,
+        client,
+        entry.data[CONF_USERNAME],
+        entry.data[CONF_PASSWORD],
+    )
+    await coordinator.async_config_entry_first_refresh()
+    entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, _PLATFORMS)
+    return True
 
 
-# TODO Update entry annotation
-async def async_unload_entry(hass: HomeAssistant, entry: New_NameConfigEntry) -> None:
+async def async_unload_entry(
+    hass: HomeAssistant, entry: EasysquareConfigEntry
+) -> bool:
     """Unload a config entry."""
-    await hass.config_entries.async_unload_platforms_or_raise(entry, _PLATFORMS)
+    unload_ok = await hass.config_entries.async_unload_platforms(
+        entry, _PLATFORMS
+    )
+    if unload_ok:
+        await entry.runtime_data.async_close()
+    return unload_ok

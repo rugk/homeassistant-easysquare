@@ -4,17 +4,27 @@
             "already_configured": "Device is already configured"
         },
         "error": {
-            "cannot_connect": "Failed to connect",
-            "invalid_auth": "Invalid authentication",
-            "unknown": "Unexpected error"
+            "cannot_connect": "Failed to connect to the portal",
+            "invalid_auth": "Invalid authentication"
         },
         "step": {
             "user": {
                 "data": {
-                    "host": "Host",
+                    "host": "Portal base URL (HTTPS)",
                     "password": "Password",
                     "username": "Username"
-                }
+                },
+                "description": "Enter the HTTPS base URL provided for your property."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "heating": {
+                "name": "Room heating consumption"
+            },
+            "hot_water": {
+                "name": "Hot water consumption"
             }
         }
     }

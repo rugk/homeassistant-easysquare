@@ -1,78 +1,93 @@
 """Config flow for the Easysquare integration."""
 
 import logging
-from typing import Any
+from typing import Any, Self
+from urllib.parse import urlsplit
 
 import probatio
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from easysquare.client import (
+    AuthenticationError,
+    EasysquareClient,
+    EasysquareConfig,
+    EasysquareError,
+)
+from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-# TODO adjust the data schema to the data that you need
+
 STEP_USER_DATA_SCHEMA = probatio.Schema(
     {
-        probatio.Required(CONF_HOST): str,
+        probatio.Required(
+            CONF_HOST,
+            default=EasysquareConfig().base_url,
+        ): probatio.All(
+            probatio.Url(),
+            probatio.Match(r"^https://"),
+        ),
         probatio.Required(CONF_USERNAME): str,
         probatio.Required(CONF_PASSWORD): str,
     }
 )
 
 
-class PlaceholderHub:
-    """Placeholder class to make tests pass.
+async def validate_input(
+    hass: HomeAssistant, data: dict[str, str]
+) -> dict[str, str]:
+    """Validate user input by authenticating with the configured portal.
 
-    TODO Remove this placeholder class and replace with things from your PyPI package.
+    The data contains the fields supplied in STEP_USER_DATA_SCHEMA.
     """
+    base_url = data[CONF_HOST].rstrip("/")
+    parsed_url = urlsplit(base_url)
+    if (
+        parsed_url.username
+        or parsed_url.password
+        or parsed_url.query
+        or parsed_url.fragment
+    ):
+        raise CannotConnect(
+            "The portal URL must not contain credentials or query data"
+        )
 
-    def __init__(self, host: str) -> None:
-        """Initialize."""
-        self.host = host
+    client = EasysquareClient(
+        EasysquareConfig(base_url=base_url),
+        session=async_get_clientsession(hass),
+    )
+    try:
+        await client.login(data[CONF_USERNAME], data[CONF_PASSWORD])
+    except AuthenticationError as err:
+        raise InvalidAuth from err
+    except EasysquareError as err:
+        raise CannotConnect from err
+    finally:
+        try:
+            await client.close()
+        except EasysquareError as err:
+            _LOGGER.warning(
+                "Could not log out from the Easysquare portal: %s", err
+            )
 
-    async def authenticate(self, username: str, password: str) -> bool:
-        """Test if we can authenticate with the host."""
-        return True
-
-
-async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> dict[str, Any]:
-    """Validate the user input allows us to connect.
-
-    Data has the keys from STEP_USER_DATA_SCHEMA with values provided by the user.
-    """
-    # TODO validate the data can be used to set up a connection.
-
-    # If your PyPI package is not built with async, pass your methods
-    # to the executor:
-    # await hass.async_add_executor_job(
-    #     your_validate_func, data[CONF_USERNAME], data[CONF_PASSWORD]
-    # )
-
-    hub = PlaceholderHub(data[CONF_HOST])
-
-    if not await hub.authenticate(data[CONF_USERNAME], data[CONF_PASSWORD]):
-        raise InvalidAuth
-
-    # If you cannot connect:
-    # throw CannotConnect
-    # If the authentication is wrong:
-    # InvalidAuth
-
-    # Return info that you want to store in the config entry.
-    return {"title": "Name of the device"}
+    return {
+        "title": f"Easysquare ({parsed_url.netloc})",
+        CONF_HOST: base_url,
+    }
 
 
-class ConfigFlow(ConfigFlow, domain=DOMAIN):
+class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Easysquare."""
 
     VERSION = 1
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
+    ) -> config_entries.ConfigFlowResult:
         """Handle the initial step."""
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -82,15 +97,25 @@ class ConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = "cannot_connect"
             except InvalidAuth:
                 errors["base"] = "invalid_auth"
-            except Exception:
-                _LOGGER.exception("Unexpected exception")
-                errors["base"] = "unknown"
             else:
-                return self.async_create_entry(title=info["title"], data=user_input)
+                unique_id = (
+                    f"{info[CONF_HOST]}::"
+                    f"{user_input[CONF_USERNAME].casefold()}"
+                )
+                await self.async_set_unique_id(unique_id)
+                self._abort_if_unique_id_configured()
+                return self.async_create_entry(
+                    title=info["title"],
+                    data={**user_input, CONF_HOST: info[CONF_HOST]},
+                )
 
         return self.async_show_form(
             step_id="user", data_schema=STEP_USER_DATA_SCHEMA, errors=errors
         )
+
+    def is_matching(self, _other_flow: Self) -> bool:
+        """Prevent concurrent account setup flows."""
+        return True
 
 
 class CannotConnect(Exception):
