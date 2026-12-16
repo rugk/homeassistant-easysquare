@@ -35,6 +35,8 @@ The client library currently supplies the portal application and SAP client defa
 
 Install **Easysquare** from HACS. If it is not yet available in the default HACS store, add `https://github.com/rugk/homeassistant-easysquare` as a custom repository with the **Integration** category. Install the integration, restart Home Assistant, then add Easysquare from **Settings → Devices & services**.
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=rugk&repository=homeassistant-easysquare&category=integration)
+
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=easysquare)
 
 During setup, enter the full HTTPS login-page URL and the renter account credentials. The URL defaults to the example portal used by the client library; replace it with the login URL supplied for your property.
