@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=9.0.3", "pytest-homeassistant==2026.12.2"]
+test = ["pytest>=9.0.3", "pytest-homeassistant==2026.12.3"]
 
 [project.urls]
 Repository = "https://github.com/rugk/homeassistant-easysquare"
